@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition on CDS Projection'
+define service ZSD_EMPLOYEES {
+  expose ZC_EMPLOYEES;
+}

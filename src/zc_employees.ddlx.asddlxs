@@ -1,0 +1,40 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName:       'Employee',
+    typeNamePlural: 'Employees',
+    title: { type: #STANDARD, value: 'EmployeeName' }
+  }
+}
+
+annotate entity ZC_EMPLOYEES
+    with 
+{
+     @UI.facet: [ { id:      'EmployeeDetails',
+                 purpose: #STANDARD,
+                 type:    #IDENTIFICATION_REFERENCE,
+                 label:   'Employee Details',
+                 position: 10 } ]
+
+  @UI: { lineItem: [ { position: 10 } ],
+         identification: [ { position: 10 } ] }
+  EmployeeUuid;
+
+  @UI: { lineItem:       [ { position: 20 } ],
+         identification: [ { position: 20 } ],
+         selectionField: [ { position: 20 } ] }
+  EmployeeName;
+
+  @UI: { lineItem:       [ { position: 30 } ],
+         identification: [ { position: 30 } ],
+         selectionField: [ { position: 30 } ] }
+  Department;
+
+  @UI: { lineItem:       [ { position: 40 } ],
+         identification: [ { position: 40 } ] }
+  JoiningDate;
+
+  @UI.hidden: true  LastChangedAt;
+  @UI.hidden: true  LocalLastChangedAt;
+    
+}

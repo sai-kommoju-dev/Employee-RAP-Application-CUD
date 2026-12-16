@@ -1,0 +1,9 @@
+projection implementation in class zbp_c_employees unique;
+strict ( 2 );
+
+define behavior for ZC_EMPLOYEES alias Employees //alias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+}

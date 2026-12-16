@@ -1,0 +1,35 @@
+managed implementation in class zbp_i_employees unique;
+strict ( 2 );
+
+define behavior for ZI_EMPLOYEES alias Employees //alias <alias_name>
+persistent table zemployees
+lock master
+authorization master ( global )
+etag master lastChangedAt
+{
+  create;
+  update;
+  delete;
+  field ( readonly, numbering:managed ) EmployeeUuid;
+  field ( readonly ) LastChangedAt;
+  field ( readonly ) LocalLastChangedAt;
+
+//ADDED: Validation triggers on save for create and update
+//when the Department field is involved
+  validation validateDepartment on save { field Department; create; update; }
+
+//ADDED: Determination triggers on modify (create only)
+//auto-populates JoiningDate if not provided
+  determination setJoiningDate  on modify { create; }
+
+  mapping for zemployees
+    {
+      EmployeeUuid       = employee_uuid;
+      EmployeeName       = employee_name;
+      Department         = department;
+      JoiningDate        = joining_date;
+      LastChangedAt      = last_changed_at;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+
+}
