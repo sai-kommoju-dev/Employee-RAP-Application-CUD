@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition on CDS Proj'
+define service ZSD_BOOKS {
+  expose ZC_BOOKS;
+}

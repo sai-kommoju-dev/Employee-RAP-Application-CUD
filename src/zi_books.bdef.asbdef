@@ -1,0 +1,29 @@
+managed implementation in class zbp_i_books unique;
+strict ( 2 );
+
+define behavior for ZI_BOOKS alias Books//alias <alias_name>
+persistent table zbooks
+lock master
+authorization master ( global )
+etag master LastChangedAt
+{
+  create;
+  update;
+  delete;
+  field ( readonly, numbering : managed ) BookUuid;
+  field ( readonly ) LastChangedAt;
+  field ( readonly ) LocalLastChangedAt;
+  validation validateBookTitle on save { field BookTitle;create;update;}
+  determination setAvailability on modify { create; }
+
+  mapping for zbooks
+    {
+      BookUuid           = book_uuid;
+      BookTitle          = book_title;
+      AuthorName         = author_name;
+      Genre              = genre;
+      IsAvailable        = is_available;
+      LastChangedAt      = last_changed_at;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+}
